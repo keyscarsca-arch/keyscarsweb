@@ -155,9 +155,9 @@
       '<ul class="fe-lista"><li>Visalock</li><li>CISA</li><li>Xhorse</li><li>KEYDIY</li><li>Silca</li><li>Flexon</li><li>Yes</li><li>Ferco</li><li>y más</li></ul>' +
       '<div class="fe-btns"><a class="fe-b1" href="#catalogo">Ver catálogo</a><a class="fe-b2" id="feWa" href="#contacto" rel="noopener">Escríbenos por WhatsApp</a></div></div>' +
       '<div class="fe-cred-wrap"><div class="fe-cred" role="img" aria-label="Credencial de expositor de Keys Cars Motos &amp; House en la FISS 2027">' +
-        '<div class="fe-cred-logo"><img src="/assets/feria-fiss-logo.webp" alt="Logo de la LXII Feria Internacional de San Sebastián 2027" width="386" height="488"></div>' +
+        '<div class="fe-cred-logo"><img src="/assets/feria-fiss-logo.webp" alt="Logo de la LXII Feria Internacional de San Sebastián 2027" width="760" height="964"></div>' +
         '<div class="fe-cred-pie"><span class="fe-cred-tag">EXPOSITOR</span>' +
-        '<div class="fe-cred-foto"><img src="/assets/feria-stand.webp" alt="Stand de Keys Cars Motos &amp; House" width="600" height="338" loading="lazy"></div>' +
+        '<div class="fe-cred-foto"><img src="/assets/feria-stand.webp" alt="Stand de Keys Cars Motos &amp; House" width="1200" height="676" loading="lazy"></div>' +
         '<b>Keys Cars<br>Motos &amp; House</b><small>Todas las marcas del ramo</small></div>' +
       '</div></div>' +
       '</div><div class="fe-grama" aria-hidden="true"></div>';
