@@ -1,12 +1,12 @@
 /* Tema "Feria Internacional de San Sebastián" de Keys Cars (BORRADOR para aprobar).
-   Colores tomados de la paleta del stand Visalock + Keys Cars: rojo Visalock #D71920, rojo vino #9E1218,
+   Colores tomados de la paleta del stand de Keys Cars: rojo Visalock #D71920, rojo vino #9E1218,
    grafito #1E1E24, gris acero #8A9099, gris perla #F2F2F4, blanco y dorado #C9962E (más el verde de la grama).
    Para probar: ?feria=1 (forzar) o ?feria=0 (apagar). Mientras FECHAS esté vacío, solo se ve forzándolo.
    Es solo decoración: no toca el catálogo ni los datos. Para quitarlo: borrar este archivo y su línea <script>. */
 (function(){
   /* Fechas en que se muestra solo: [año, mes (1-12), día] de inicio y fin, ambos incluidos. Pendiente de confirmar. */
   var FECHAS = null; /* ejemplo: {desde:[2027,1,10], hasta:[2027,1,24]} */
-  var STAND = 'Stand Visalock + Keys Cars';
+  var STAND = 'Stand Keys Cars Motos & House';
 
   try{
     var q = new URLSearchParams(location.search).get('feria');
@@ -93,17 +93,17 @@
     var foto = document.querySelector('.hero-key-photo');
     if (foto) foto.src = 'assets/hero-llave-feria.webp';
     var cinta = document.createElement('div'); cinta.className = 'fe-cinta';
-    cinta.innerHTML = '<b>FERIA INTERNACIONAL DE SAN SEBASTIÁN</b>Visítanos en el ' + STAND;
+    cinta.innerHTML = '<b>FERIA INTERNACIONAL DE SAN SEBASTIÁN</b>Visítanos en el stand de Keys Cars Motos &amp; House';
     document.body.insertBefore(cinta, document.body.firstChild);
 
     var sec = document.createElement('section'); sec.className = 'fe-banda'; sec.setAttribute('aria-label', 'Keys Cars en la Feria Internacional de San Sebastián');
     sec.innerHTML = '<div class="fe-banda-in">' +
-      '<div class="fe-foto"><img src="/assets/feria-stand.webp" alt="' + STAND + ' en la Feria Internacional de San Sebastián" width="600" height="338" loading="lazy"><span>' + STAND + '</span></div>' +
+      '<div class="fe-foto"><img src="/assets/feria-stand.webp" alt="Stand de Keys Cars Motos &amp; House en la Feria Internacional de San Sebastián" width="600" height="338" loading="lazy"><span>Stand Keys Cars Motos &amp; House</span></div>' +
       '<div class="fe-texto"><span class="fe-kicker">Feria Internacional de San Sebastián</span>' +
-      '<h2>¡Te esperamos en <span>nuestro stand</span> con <em>Visalock</em>!</h2>' +
-      '<p>Ven a conocer de cerca nuestras llaves, controles, cerraduras y candados. Te asesoramos en el momento y cotizas por WhatsApp.</p>' +
-      '<ul class="fe-lista"><li>Cerraduras Visalock</li><li>Llaves con chip</li><li>Controles</li><li>Candados</li></ul></div>' +
-      '<div class="fe-lado"><div class="fe-tarjeta"><small>Búscanos en la feria</small><b>' + STAND + '</b></div>' +
+      '<h2>¡Te esperamos en <span>nuestro stand</span> con <em>todas las marcas</em>!</h2>' +
+      '<p>Allí encontrarás todas las marcas del ramo de la cerrajería automotriz y residencial: llaves, controles, cerraduras, candados y equipos de programación. Te asesoramos en el momento y cotizas por WhatsApp.</p>' +
+      '<ul class="fe-lista"><li>Visalock</li><li>CISA</li><li>Xhorse</li><li>KEYDIY</li><li>Silca</li><li>Flexon</li><li>Yes</li><li>Ferco</li><li>y muchas más</li></ul></div>' +
+      '<div class="fe-lado"><div class="fe-tarjeta"><small>Búscanos en la feria</small><b>Stand Keys Cars<br>Motos &amp; House</b></div>' +
       '<a class="fe-b1" href="#catalogo">Ver catálogo</a><a class="fe-b2" id="feWa" href="#contacto" rel="noopener">Escríbenos por WhatsApp</a></div>' +
       '</div><div class="fe-grama" aria-hidden="true"></div>';
     var ref = document.getElementById('catalogo'); if (ref && ref.parentNode) ref.parentNode.insertBefore(sec, ref);
