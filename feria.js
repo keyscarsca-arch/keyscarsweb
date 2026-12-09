@@ -20,8 +20,8 @@
     if (q === '0' || (q !== '1' && !activo)) return;
   }catch(e){ return; }
 
-  var ESTILO = 'corporativo';
-  try{ var e = new URLSearchParams(location.search).get('estilo'); if (['portada','afiche','minimo','corporativo'].indexOf(e) >= 0) ESTILO = e; }catch(e){}
+  var ESTILO = 'referencia';
+  try{ var e = new URLSearchParams(location.search).get('estilo'); if (['referencia','portada','afiche','minimo','corporativo'].indexOf(e) >= 0) ESTILO = e; }catch(e){}
   var R = '#D71920', VINO = '#9E1218', GRAF = '#1E1E24', ACERO = '#8A9099', PERLA = '#F2F2F4', ORO = '#C9962E';
   var OROMET = 'linear-gradient(180deg,#F3D58A 0%,#DDB458 45%,#C9962E 70%,#A87A1C 100%)';
   var GRAMA = 'url("data:image/svg+xml;utf8,' + encodeURIComponent(
@@ -183,6 +183,29 @@
       '.fx-minimo{flex-direction:column;text-align:center}}' +
     '@media(max-width:600px){.fx-top{flex-wrap:wrap;justify-content:center;text-align:center}.fx-top-txt{flex-basis:100%;order:3;border:0;padding:0;font-size:10.5px}.fx-top .fx-expo,.fx-top .fx-sello img{height:46px}.fx-btns a{flex:1 1 100%;text-align:center}.fx-esc{height:300px}.fx-af-izq{height:300px}}';
 
+  /* ===== ESTILO ELEGIDO (referencia del cliente): texto a la izquierda, stand realista en salón a la derecha ===== */
+  css += '.fr-sec{position:relative;overflow:hidden;color:#fff;border-top:4px solid ' + R + ';background:radial-gradient(ellipse 55% 90% at 0% 30%,rgba(120,16,22,.55),transparent 65%),linear-gradient(90deg,#1c1c21 0%,#1e1e24 50%,#141418 100%);min-height:clamp(560px,44vw,700px);display:flex;align-items:center}' +
+    '.fr-img{position:absolute;top:0;right:0;bottom:0;width:min(50%,860px);background:url("/assets/feria-escena-stand.webp") left center/cover no-repeat;' +
+      '-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.75) 5%,#000 10%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.75) 5%,#000 10%)}' +
+    '.fr-in{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding:64px 28px}' +
+    '.fr-txt{max-width:min(620px,calc(50vw - 100px))}' +
+    '.fr-txt .fe-expo{margin-bottom:28px}' +
+    '.fr-txt .fe-expo-txt b{color:' + ORO + '}' +
+    '.fr-txt h2{font:800 clamp(36px,3.9vw,52px)/1.06 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 14px;color:#fff}' +
+    '.fr-txt h2 span{color:' + R + '}' +
+    '.fr-txt .fe-sub{color:' + ORO + ';font:700 clamp(17px,1.6vw,21px)/1.3 "Plus Jakarta Sans",Inter,sans-serif;margin:0 0 14px}' +
+    '.fr-txt p{color:#D3D5DB;font-size:16.5px;line-height:1.6;margin:0 0 22px;max-width:56ch}' +
+    '.fr-marcas{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 26px;padding:0}' +
+    '.fr-marcas li{border:1.5px solid #4a4a54;border-radius:999px;padding:7px 12px;font:600 12.5px/1 Inter,sans-serif;color:#fff;background:rgba(255,255,255,.03)}' +
+    '.fr-marcas li:last-child{color:' + ORO + ';border-color:rgba(201,150,46,.55)}' +
+    '.fr-btns{display:flex;flex-wrap:wrap;gap:14px}' +
+    '.fr-btns a{text-decoration:none;font:700 16px/1 "Plus Jakarta Sans",Inter,sans-serif;padding:17px 26px;border-radius:10px;transition:transform .15s}' +
+    '.fr-btns a:hover{transform:translateY(-1px)}' +
+    '.fr-b1{background:linear-gradient(180deg,#F6DA7A,#E3B83F 55%,#C9962E);color:' + GRAF + ';box-shadow:0 8px 22px rgba(227,184,63,.28)}' +
+    '.fr-b2{background:linear-gradient(180deg,#2EE57A,#1FB95C);color:#fff;box-shadow:0 8px 24px rgba(37,211,102,.35)}' +
+    '@media(max-width:1000px){.fr-sec{display:block;min-height:0}.fr-img{position:relative;width:100%;height:auto;aspect-ratio:1440/1334;max-height:620px;background-position:center;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 14%);mask-image:linear-gradient(180deg,transparent 0%,#000 14%)}.fr-in{padding:44px 22px 10px}.fr-txt{max-width:none;text-align:center}.fr-txt .fe-expo{justify-content:center}.fr-txt p{margin-left:auto;margin-right:auto}.fr-marcas,.fr-btns{justify-content:center}.fr-sec{display:flex;flex-direction:column-reverse}}' +
+    '@media(max-width:600px){.fr-btns a{flex:1 1 100%;text-align:center}.fr-txt .fe-expo{flex-direction:column;gap:12px}.fr-txt .fe-expo-txt{border-left:0;border-top:1px solid ' + ORO + ';padding:10px 0 0;text-align:center}.fr-txt .fe-expo-txt br{display:none}}';
+
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   document.body.classList.add('fe-on');
 
@@ -220,7 +243,19 @@
     var FISS = '<span class="fx-sello"><img src="/assets/feria-fiss-logo.webp" alt="FISS 2027" width="760" height="964"></span>';
     var STANDIMG = '<img class="fx-stand" src="/assets/feria-stand-frente.webp" alt="Stand de Keys Cars Motos &amp; House en la feria" width="620" height="640">';
     var BTNS = '<div class="fx-btns"><a class="fx-b1" href="#catalogo">Ver catálogo</a><a class="fx-b2 fe-wa" href="#contacto" rel="noopener">Escríbenos por WhatsApp</a></div>';
-    if (ESTILO === 'corporativo'){
+    if (ESTILO === 'referencia'){
+      var rf = document.createElement('section'); rf.className = 'fr-sec'; rf.setAttribute('aria-label', 'Keys Cars en la Feria Internacional de San Sebastián 2027');
+      rf.innerHTML = '<div class="fr-img" role="img" aria-label="Stand de Keys Cars Motos &amp; House en la feria, con la credencial de expositor FISS 2027"></div>' +
+        '<div class="fr-in"><div class="fr-txt">' +
+          '<div class="fe-expo"><img src="/assets/feria-expo-tachira.webp" alt="Expo Feria Táchira 2027" width="720" height="248"><span class="fe-expo-txt"><b>Feria Internacional <br>de San Sebastián 2027</b></span></div>' +
+          '<h2>¡Te esperamos <br>en <span>nuestro stand</span>!</h2>' +
+          '<strong class="fe-sub">Todas las marcas del ramo, en un solo lugar.</strong>' +
+          '<p>Llaves, controles, cerraduras, candados y equipos de programación para tu carro, tu moto y tu casa. Te asesoramos en el momento y cotizas por WhatsApp.</p>' +
+          '<ul class="fr-marcas"><li>Visalock</li><li>CISA</li><li>Xhorse</li><li>KEYDIY</li><li>Silca</li><li>Flexon</li><li>Yes</li><li>Ferco</li><li>y más</li></ul>' +
+          '<div class="fr-btns"><a class="fr-b1" href="#catalogo">Ver catálogo</a><a class="fr-b2 fe-wa" href="#contacto" rel="noopener">Escríbenos por WhatsApp</a></div>' +
+        '</div></div>';
+      if (ref && ref.parentNode) ref.parentNode.insertBefore(rf, ref);
+    } else if (ESTILO === 'corporativo'){
       if (ref && ref.parentNode) ref.parentNode.insertBefore(sec, ref);
     } else if (ESTILO === 'portada'){
       var hero = document.querySelector('.hero');
