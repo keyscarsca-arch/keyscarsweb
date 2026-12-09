@@ -22,7 +22,6 @@
 
   var R = '#D71920', VINO = '#9E1218', GRAF = '#1E1E24', ACERO = '#8A9099', PERLA = '#F2F2F4', ORO = '#C9962E';
   var OROMET = 'linear-gradient(180deg,#F3D58A 0%,#DDB458 45%,#C9962E 70%,#A87A1C 100%)';
-  var TOTEM = 'repeating-linear-gradient(118deg,transparent 0 46px,rgba(201,150,46,.0) 46px 48px,rgba(201,150,46,.85) 48px 52px,transparent 52px 64px,rgba(243,213,138,.55) 64px 66px,transparent 66px 120px)';
   var GRAMA = 'url("data:image/svg+xml;utf8,' + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="34" viewBox="0 0 120 34">' +
     '<rect y="20" width="120" height="14" fill="#14380D"/>' +
@@ -40,11 +39,11 @@
   'header .brand-text,header .brand-text b{color:#fff!important;}' +
   'header .brand-sub,header .brand-rif{color:#C9CCD2!important;}' +
   'header .nav-links a{color:#F2F2F4!important;}header .nav-links a:hover{color:' + ORO + '!important;}' +
-  /* portada: pared roja del stand con las franjas doradas del tótem */
+  /* portada: pared roja del stand, lisa, con las llaves y el control sobre el mismo rojo */
   '.hero{border-bottom:5px solid ' + ORO + '!important;}' +
-  '.hero-bg-image{background:' + TOTEM + ',radial-gradient(ellipse 60% 120% at 88% 20%,rgba(255,255,255,.16),transparent 60%),linear-gradient(105deg,' + VINO + ' 0%,' + R + ' 45%,#E5322F 100%)!important;background-size:auto,auto,auto!important;background-position:right center,0 0,0 0!important;background-repeat:no-repeat!important;}' +
+  '.hero-bg-image{background:radial-gradient(ellipse 60% 120% at 85% 30%,rgba(255,255,255,.10),transparent 60%),linear-gradient(105deg,' + VINO + ' 0%,' + R + ' 48%,#DA1C24 100%)!important;}' +
+  '.hero::before{opacity:.35!important;}' +
   '.hero h1{background:linear-gradient(100deg,#fff 0%,#fff 40%,#FFE7A8 55%,#fff 70%)!important;background-size:220% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;}' +
-  '.hero-key-photo{-webkit-mask-image:radial-gradient(ellipse 50% 56% at 60% 52%,#000 40%,rgba(0,0,0,.5) 58%,transparent 72%)!important;mask-image:radial-gradient(ellipse 50% 56% at 60% 52%,#000 40%,rgba(0,0,0,.5) 58%,transparent 72%)!important;}' +
   '.hero p,.hero-stats div span{color:#FDECEC!important;}' +
   '.hero .eyebrow-badge{background:' + GRAF + '!important;color:#fff!important;border-color:' + ORO + '!important;}' +
   '.hero .eyebrow-badge svg{color:' + ORO + '!important;stroke:' + ORO + '!important;}' +
@@ -64,7 +63,7 @@
   '.fe-badge{display:inline-block;background:' + R + ';color:#fff;font:800 11px/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:999px;border:1.5px solid ' + ORO + ';margin-bottom:8px}' +
   /* franja de la feria */
   '.fe-banda{position:relative;background:linear-gradient(180deg,' + GRAF + ' 0%,#17171c 100%);color:#fff;overflow:hidden;border-top:5px solid ' + R + ';}' +
-  '.fe-banda::before{content:"";position:absolute;inset:0;background:' + TOTEM + ';opacity:.45;pointer-events:none}' +
+  '.fe-banda::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 50% 90% at 12% 40%,rgba(215,25,32,.28),transparent 65%),radial-gradient(ellipse 40% 80% at 92% 50%,rgba(201,150,46,.14),transparent 65%);pointer-events:none}' +
   '.fe-banda-in{position:relative;max-width:1280px;margin:0 auto;padding:40px 28px 64px;display:grid;grid-template-columns:minmax(260px,440px) 1fr auto;gap:36px;align-items:center}' +
   '.fe-foto{position:relative;border-radius:16px;overflow:hidden;border:3px solid ' + ORO + ';box-shadow:0 18px 40px rgba(0,0,0,.45)}' +
   '.fe-foto img{display:block;width:100%;height:auto}' +
@@ -91,6 +90,8 @@
   document.body.classList.add('fe-on');
 
   function montar(){
+    var foto = document.querySelector('.hero-key-photo');
+    if (foto) foto.src = 'assets/hero-llave-feria.webp';
     var cinta = document.createElement('div'); cinta.className = 'fe-cinta';
     cinta.innerHTML = '<b>FERIA INTERNACIONAL DE SAN SEBASTIÁN</b>Visítanos en el ' + STAND;
     document.body.insertBefore(cinta, document.body.firstChild);
