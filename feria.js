@@ -71,37 +71,54 @@
   '.card-cat{color:' + R + '!important;}' +
   '.chip.active{background:' + R + '!important;border-color:' + R + '!important;color:#fff!important;}' +
   '.search-box:focus-within{border-color:' + R + '!important;}' +
-  '.game-panel{background:radial-gradient(120% 140% at 50% -10%,#34343c 0%,' + GRAF + ' 55%,#121216 100%)!important;border-color:' + ORO + '!important;}' +
-  '.spin-btn{background:' + OROMET + '!important;color:' + GRAF + '!important;}' +
-  '.fe-badge{display:inline-block;background:' + R + ';color:#fff;font:800 11px/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:999px;border:1.5px solid ' + ORO + ';margin-bottom:8px}' +
-  /* franja de la feria */
+  /* RULETA: puesto de feria (tómbola) con toldo rayado rojo y blanco, luces y carretes en grafito */
+  '.game-panel{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#E5322F 0%,' + R + ' 45%,' + VINO + ' 100%)!important;border-color:' + ORO + '!important;padding-top:78px!important;}' +
+  '.fe-toldo{position:absolute;left:0;right:0;top:0;height:60px;z-index:1;background:repeating-linear-gradient(90deg,' + R + ' 0 30px,#FFFFFF 30px 60px);' +
+    '-webkit-mask:linear-gradient(#000,#000) 0 0/100% calc(100% - 15px) no-repeat,radial-gradient(circle 15px at 15px calc(100% - 15px),#000 96%,transparent 100%) 0 0/30px 100% repeat-x;' +
+    'mask:linear-gradient(#000,#000) 0 0/100% calc(100% - 15px) no-repeat,radial-gradient(circle 15px at 15px calc(100% - 15px),#000 96%,transparent 100%) 0 0/30px 100% repeat-x;' +
+    'filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))}' +
+  '.fe-toldo::after{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:' + OROMET + '}' +
+  '.game-panel h3,.game-panel > p,.game-msg{color:#fff!important;}' +
+  '.game-panel > p{color:#FDE3E3!important;}' +
+  '.reels{background:linear-gradient(160deg,#2a2a31,' + GRAF + ' 60%,#121216)!important;border-color:' + ORO + '!important;}' +
+  '.reel{box-shadow:inset 0 0 0 3px ' + ORO + ',inset 0 -10px 14px rgba(0,0,0,.12)!important;}' +
+  '.spin-btn{background:' + OROMET + '!important;color:' + GRAF + '!important;box-shadow:0 6px 0 #8a6416,0 10px 20px rgba(0,0,0,.3)!important;}' +
+  '.fe-badge{display:inline-block;background:' + GRAF + ';color:#fff;font:800 11px/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:999px;border:1.5px solid ' + ORO + ';margin-bottom:4px}' +
+  '.fe-badge img{height:22px;width:auto;vertical-align:middle;margin-right:7px;background:#fff;border-radius:4px;padding:1px}' +
+
+  /* FRANJA DE LA FERIA en proporción áurea: texto 1,618 : credencial 1 */
   '.fe-banda{position:relative;background:linear-gradient(180deg,' + GRAF + ' 0%,#17171c 100%);color:#fff;overflow:hidden;border-top:5px solid ' + R + ';}' +
-  '.fe-banda::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 50% 90% at 12% 40%,rgba(215,25,32,.28),transparent 65%),radial-gradient(ellipse 40% 80% at 92% 50%,rgba(201,150,46,.14),transparent 65%);pointer-events:none}' +
-  '.fe-banda-in{position:relative;max-width:1280px;margin:0 auto;padding:78px 28px 64px;display:grid;grid-template-columns:minmax(260px,440px) 1fr auto;gap:36px;align-items:center}' +
-  '.fe-foto{position:relative;border-radius:16px;overflow:hidden;border:3px solid ' + ORO + ';box-shadow:0 18px 40px rgba(0,0,0,.45)}' +
-  '.fe-foto img{display:block;width:100%;height:auto}' +
-  '.fe-foto span{position:absolute;left:12px;bottom:12px;background:rgba(30,30,36,.85);color:#fff;font:700 12px/1 Inter,sans-serif;padding:7px 10px;border-radius:8px;border-left:3px solid ' + R + '}' +
-  '.fe-kicker{display:inline-block;background:' + OROMET + ';color:' + GRAF + ';font:800 11.5px/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:8px 12px;border-radius:6px;margin-bottom:14px}' +
-  '.fe-texto h2{font-size:38px;line-height:1.1;margin:0 0 12px;color:#fff}' +
-  '.fe-texto h2 span{color:' + R + ';text-shadow:0 0 1px rgba(255,255,255,.2)}' +
+  '.fe-banda::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 45% 80% at 78% 55%,rgba(201,150,46,.20),transparent 70%),radial-gradient(ellipse 50% 90% at 10% 40%,rgba(215,25,32,.22),transparent 65%);pointer-events:none}' +
+  '.fe-banda-in{position:relative;max-width:1180px;margin:0 auto;padding:84px 28px 76px;display:grid;grid-template-columns:1.618fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}' +
+  '.fe-kicker{display:inline-block;background:' + OROMET + ';color:' + GRAF + ';font:800 11.5px/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:8px 12px;border-radius:6px;margin-bottom:16px}' +
+  '.fe-texto h2{font-size:clamp(30px,3.6vw,44px);line-height:1.08;margin:0 0 16px;color:#fff}' +
+  '.fe-texto h2 span{color:' + R + '}' +
   '.fe-texto h2 em{font-style:normal;color:' + ORO + '}' +
-  '.fe-texto p{margin:0 0 14px;color:#D9DBE0;font-size:16px;max-width:52ch}' +
-  '.fe-lista{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}' +
-  '.fe-lista li{border:1.5px solid ' + ACERO + ';color:#fff;border-radius:999px;padding:6px 12px;font:600 13px/1 Inter,sans-serif}' +
-  '.fe-lado{display:grid;gap:12px;min-width:230px}' +
-  '.fe-tarjeta{background:' + R + ';border:2px solid ' + ORO + ';border-radius:14px;padding:16px 18px;text-align:center;box-shadow:0 10px 26px rgba(215,25,32,.35)}' +
-  '.fe-tarjeta small{display:block;font:700 11px/1.2 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#FFE7A8}' +
-  '.fe-tarjeta b{display:block;font:800 20px/1.2 "Plus Jakarta Sans",Inter,sans-serif;margin-top:6px;color:#fff}' +
-  '.fe-lado a{display:block;text-align:center;text-decoration:none;font:800 15px/1 "Plus Jakarta Sans",Inter,sans-serif;padding:14px 18px;border-radius:10px}' +
-  '.fe-lado .fe-b1{background:' + OROMET + ';color:' + GRAF + '}' +
-  '.fe-lado .fe-b2{background:#25D366;color:#fff}' +
+  '.fe-texto p{margin:0 0 18px;color:#D9DBE0;font-size:16.5px;max-width:54ch}' +
+  '.fe-lista{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}' +
+  '.fe-lista li{border:1.5px solid ' + ACERO + ';color:#fff;border-radius:999px;padding:7px 13px;font:600 13px/1 Inter,sans-serif;background:rgba(255,255,255,.04)}' +
+  '.fe-btns{display:flex;flex-wrap:wrap;gap:12px}' +
+  '.fe-btns a{text-decoration:none;font:800 15px/1 "Plus Jakarta Sans",Inter,sans-serif;padding:15px 22px;border-radius:10px}' +
+  '.fe-btns .fe-b1{background:' + OROMET + ';color:' + GRAF + '}' +
+  '.fe-btns .fe-b2{background:#25D366;color:#fff}' +
+  /* credencial de expositor: rectángulo áureo (1 : 1,618), logo arriba en 0,382 y datos abajo en 0,618 */
+  '.fe-cred-wrap{position:relative;justify-self:center}' +
+  '.fe-cred{position:relative;width:min(300px,78vw);aspect-ratio:1/1.618;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 0 3px ' + ORO + ';transform:rotate(-2.5deg);display:flex;flex-direction:column}' +
+  '.fe-cred::before{content:"";position:absolute;top:12px;left:50%;width:46px;height:9px;margin-left:-23px;border-radius:9px;background:#D9DBE0;box-shadow:inset 0 1px 2px rgba(0,0,0,.35);z-index:2}' +
+  '.fe-cred-logo{height:38.2%;flex:none;min-height:0;display:flex;align-items:center;justify-content:center;padding:28px 18px 6px;box-sizing:border-box}' +
+  '.fe-cred-logo img{display:block;max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain}' +
+  '.fe-cred-pie{flex:1;min-height:0;background:linear-gradient(180deg,' + R + ' 0%,' + VINO + ' 100%);color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 18px 16px;position:relative}' +
+  '.fe-cred-pie::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:' + OROMET + '}' +
+  '.fe-cred-tag{margin-top:16px;font:800 12px/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.32em;color:' + GRAF + ';background:' + OROMET + ';padding:7px 12px 7px 16px;border-radius:4px}' +
+  '.fe-cred-foto{margin:12px 0 10px;width:100%;aspect-ratio:1.618/1;border-radius:8px;overflow:hidden;border:2px solid rgba(255,255,255,.85)}' +
+  '.fe-cred-foto img{display:block;width:100%;height:100%;object-fit:cover}' +
+  '.fe-cred-pie b{font:800 19px/1.15 "Plus Jakarta Sans",Inter,sans-serif}' +
+  '.fe-cred-pie small{display:block;margin-top:5px;font:600 11.5px/1.3 Inter,sans-serif;color:#FFE7A8;letter-spacing:.04em}' +
   '.fe-banderines{height:54px;background:' + GRAF + ' ' + BAND + ' repeat-x top left/300px 54px;border-bottom:1px solid rgba(201,150,46,.35);position:relative;z-index:2}' +
-  '.fe-banda .fe-banderines{position:absolute;left:0;right:0;top:0;background:' + BAND + ' repeat-x top left/300px 54px;border:0}' +
-  '.fe-logo{background:#fff;border:3px solid ' + ORO + ';border-radius:16px;padding:10px;box-shadow:0 12px 28px rgba(0,0,0,.4);justify-self:center;width:170px}' +
-  '.fe-logo img{display:block;width:100%;height:auto}' +
+  '.fe-banda .fe-banderines{position:absolute;left:0;right:0;top:0;background:' + BAND + ' repeat-x top left/300px 54px;border:0;z-index:3}' +
   '.fe-grama{position:absolute;left:0;right:0;bottom:0;height:34px;background:' + GRAMA + ' repeat-x bottom left/120px 34px}' +
-  '@media(max-width:900px){.fe-banda-in{grid-template-columns:1fr;text-align:center;justify-items:center;gap:22px;padding:70px 18px 56px}.fe-logo{width:150px}.fe-texto p{margin:0 auto 14px}.fe-lista{justify-content:center}.fe-texto h2{font-size:30px}.fe-lado{width:100%;max-width:340px}.fe-foto{max-width:420px}}' +
-  '@media(max-width:600px){.fe-cinta{font-size:12px}.fe-cinta b{display:block;margin:0 0 2px}}';
+  '@media(max-width:900px){.fe-banda-in{grid-template-columns:1fr;text-align:center;justify-items:center;gap:56px;padding:76px 18px 64px}.fe-texto p{margin:0 auto 18px}.fe-lista,.fe-btns{justify-content:center}}' +
+  '@media(max-width:600px){.fe-cinta{font-size:12px}.fe-cinta b{display:block;margin:0 0 2px}.fe-btns a{flex:1 1 100%;text-align:center}}';
 
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   document.body.classList.add('fe-on');
@@ -117,19 +134,27 @@
 
     var sec = document.createElement('section'); sec.className = 'fe-banda'; sec.setAttribute('aria-label', 'Keys Cars en la Feria Internacional de San Sebastián');
     sec.innerHTML = '<div class="fe-banderines" aria-hidden="true"></div><div class="fe-banda-in">' +
-      '<div class="fe-foto"><img src="/assets/feria-stand.webp" alt="Stand de Keys Cars Motos &amp; House en la Feria Internacional de San Sebastián" width="600" height="338" loading="lazy"><span>Stand Keys Cars Motos &amp; House</span></div>' +
-      '<div class="fe-texto"><span class="fe-kicker">Feria Internacional de San Sebastián</span>' +
+      '<div class="fe-texto"><span class="fe-kicker">Feria Internacional de San Sebastián 2027</span>' +
       '<h2>¡Te esperamos en <span>nuestro stand</span> con <em>todas las marcas</em>!</h2>' +
       '<p>Allí encontrarás todas las marcas del ramo de la cerrajería automotriz y residencial: llaves, controles, cerraduras, candados y equipos de programación. Te asesoramos en el momento y cotizas por WhatsApp.</p>' +
-      '<ul class="fe-lista"><li>Visalock</li><li>CISA</li><li>Xhorse</li><li>KEYDIY</li><li>Silca</li><li>Flexon</li><li>Yes</li><li>Ferco</li><li>y muchas más</li></ul></div>' +
-      '<div class="fe-lado"><div class="fe-logo"><img src="/assets/feria-fiss-logo.webp" alt="Logo de la LXII Feria Internacional de San Sebastián 2027" width="386" height="488" loading="lazy"></div><div class="fe-tarjeta"><small>Búscanos en la feria</small><b>Stand Keys Cars<br>Motos &amp; House</b></div>' +
-      '<a class="fe-b1" href="#catalogo">Ver catálogo</a><a class="fe-b2" id="feWa" href="#contacto" rel="noopener">Escríbenos por WhatsApp</a></div>' +
+      '<ul class="fe-lista"><li>Visalock</li><li>CISA</li><li>Xhorse</li><li>KEYDIY</li><li>Silca</li><li>Flexon</li><li>Yes</li><li>Ferco</li><li>y muchas más</li></ul>' +
+      '<div class="fe-btns"><a class="fe-b1" href="#catalogo">Ver catálogo</a><a class="fe-b2" id="feWa" href="#contacto" rel="noopener">Escríbenos por WhatsApp</a></div></div>' +
+      '<div class="fe-cred-wrap"><div class="fe-cred" role="img" aria-label="Credencial de expositor de Keys Cars Motos &amp; House en la FISS 2027">' +
+        '<div class="fe-cred-logo"><img src="/assets/feria-fiss-logo.webp" alt="Logo de la LXII Feria Internacional de San Sebastián 2027" width="386" height="488"></div>' +
+        '<div class="fe-cred-pie"><span class="fe-cred-tag">EXPOSITOR</span>' +
+        '<div class="fe-cred-foto"><img src="/assets/feria-stand.webp" alt="Stand de Keys Cars Motos &amp; House" width="600" height="338" loading="lazy"></div>' +
+        '<b>Keys Cars<br>Motos &amp; House</b><small>Todas las marcas del ramo</small></div>' +
+      '</div></div>' +
       '</div><div class="fe-grama" aria-hidden="true"></div>';
     var ref = document.getElementById('catalogo'); if (ref && ref.parentNode) ref.parentNode.insertBefore(sec, ref);
     try{ if (typeof WHATSAPP_NUMBER !== 'undefined') document.getElementById('feWa').href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent('Hola Keys Cars, los vi en la Feria de San Sebastián y quiero información.'); }catch(e){}
 
     var panel = document.querySelector('.game-panel');
-    if (panel) panel.insertAdjacentHTML('afterbegin', '<div style="text-align:center"><span class="fe-badge">★ Edición Feria</span></div>');
+    if (panel){
+      panel.insertAdjacentHTML('afterbegin', '<div class="fe-toldo" aria-hidden="true"></div>');
+      var h3 = panel.querySelector('h3');
+      if (h3) h3.insertAdjacentHTML('beforebegin', '<div style="text-align:center"><span class="fe-badge"><img src="/assets/feria-fiss-logo.webp" alt="">Edición Feria · FISS 2027</span></div>');
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montar); else montar();
 })();
