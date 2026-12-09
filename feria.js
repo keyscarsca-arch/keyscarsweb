@@ -20,6 +20,8 @@
     if (q === '0' || (q !== '1' && !activo)) return;
   }catch(e){ return; }
 
+  var ESTILO = 'corporativo';
+  try{ var e = new URLSearchParams(location.search).get('estilo'); if (['portada','afiche','minimo','corporativo'].indexOf(e) >= 0) ESTILO = e; }catch(e){}
   var R = '#D71920', VINO = '#9E1218', GRAF = '#1E1E24', ACERO = '#8A9099', PERLA = '#F2F2F4', ORO = '#C9962E';
   var OROMET = 'linear-gradient(180deg,#F3D58A 0%,#DDB458 45%,#C9962E 70%,#A87A1C 100%)';
   var GRAMA = 'url("data:image/svg+xml;utf8,' + encodeURIComponent(
@@ -135,6 +137,52 @@
   '@media(max-width:900px){.fe-banda-in{grid-template-columns:1fr;padding-top:52px}.fe-card{max-width:440px;width:100%;justify-self:center}.fe-benef{grid-template-columns:1fr;margin-top:36px;padding-bottom:36px}.fe-benef>div+div{border-left:0}}' +
   '@media(max-width:600px){.fe-banda-in{padding:40px 20px 0}.fe-expo{gap:14px}.fe-expo img{height:50px}.fe-expo-txt{padding-left:12px;font-size:9.5px;letter-spacing:.12em}.fe-btns a{flex:1 1 100%;text-align:center}.fe-benef{padding:0 20px 28px}.fe-benef>div{padding:18px 4px}.brand{gap:7px!important;min-width:0}.brand>div{min-width:0;white-space:nowrap}.brand-mark{height:30px!important}.brand-text{font-size:15px!important}.brand-sub{font-size:7.5px!important;letter-spacing:.1em!important}.brand-rif{font-size:7px!important}.fe-cinta{font-size:12px}.fe-cinta b{display:block;margin:0 0 2px}}';
 
+  /* ===== VARIANTES DE PRUEBA (?estilo=portada | afiche | minimo) ===== */
+  css += '.fx-expo{display:block;height:64px;width:auto}' +
+    '.fx-sello{display:inline-block;background:#fff;border-radius:12px;padding:7px;box-shadow:0 6px 18px rgba(0,0,0,.25)}' +
+    '.fx-sello img{display:block;height:70px;width:auto}' +
+    '.fx-kick{display:inline-block;font:800 12px/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:' + ORO + ';margin-bottom:14px}' +
+    '.fx-btns{display:flex;flex-wrap:wrap;gap:12px}' +
+    '.fx-btns a,.fx-b1{text-decoration:none;font:700 15px/1 "Plus Jakarta Sans",Inter,sans-serif;padding:15px 24px;border-radius:10px;display:inline-block}' +
+    '.fx-b1{background:' + OROMET + ';color:' + GRAF + '!important;box-shadow:0 6px 18px rgba(0,0,0,.2)}' +
+    '.fx-b2{background:#25D366;color:#fff}' +
+    '.fx-foco{position:absolute;left:50%;top:46%;width:min(150%,760px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.92) 0%,rgba(255,240,235,.62) 38%,rgba(255,255,255,.18) 58%,rgba(255,255,255,0) 72%);pointer-events:none}' +
+    '.fx-piso{position:absolute;left:50%;bottom:4%;width:78%;height:9%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.4),transparent)}' +
+    '.fx-stand{position:relative;display:block;height:100%;width:auto;margin:0 auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25))}' +
+    /* A. portada */
+    '.fx-portada{position:relative;background:radial-gradient(ellipse 70% 90% at 70% 40%,#E5322F,' + R + ' 45%,' + VINO + ' 100%);color:#fff;overflow:hidden;border-bottom:5px solid ' + ORO + '}' +
+    '.fx-portada .fx-in{max-width:1180px;margin:0 auto;padding:28px 28px 0}' +
+    '.fx-top{display:flex;align-items:center;gap:18px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.25)}' +
+    '.fx-top .fx-expo{height:58px}' +
+    '.fx-top-txt{flex:1;font:700 12px/1.4 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#FFE7A8;border-left:1px solid rgba(255,255,255,.4);padding-left:18px}' +
+    '.fx-top .fx-sello img{height:58px}' +
+    '.fx-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:end}' +
+    '.fx-txt{padding:44px 0 56px}' +
+    '.fx-portada .fx-kick{color:#FFE7A8}' +
+    '.fx-portada h1{font:800 clamp(40px,5.2vw,66px)/1.02 "Plus Jakarta Sans",Inter,sans-serif;margin:0 0 18px;letter-spacing:-.02em;color:#fff}' +
+    '.fx-portada p{font-size:17px;line-height:1.55;color:#FFE3E3;margin:0 0 28px;max-width:44ch}' +
+    '.fx-esc{position:relative;height:440px}' +
+    /* B. afiche */
+    '.fx-afiche-sec{background:' + PERLA + ';padding:56px 20px}' +
+    '.fx-afiche{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1.2fr;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(30,30,36,.25);outline:6px solid ' + ORO + ';outline-offset:-6px}' +
+    '.fx-af-izq{position:relative;background:radial-gradient(ellipse 80% 80% at 50% 45%,#E5322F,' + R + ' 50%,' + VINO + ');height:480px;padding:36px 20px 20px;clip-path:polygon(0 0,100% 0,88% 100%,0 100%);margin-right:-60px;z-index:1}' +
+    '.fx-af-izq .fx-stand{height:92%}' +
+    '.fx-af-der{background:' + GRAF + ';color:#fff;padding:48px 48px 40px 96px;display:flex;flex-direction:column;justify-content:center}' +
+    '.fx-af-der h2{font:900 clamp(38px,4.6vw,62px)/1 "Plus Jakarta Sans",Inter,sans-serif;margin:0 0 18px;letter-spacing:-.02em}' +
+    '.fx-af-der h2 span{color:#fff}.fx-af-der h2 em{font-style:normal;color:' + ORO + '}' +
+    '.fx-af-der p{color:#C9CCD2;font-size:16.5px;line-height:1.55;margin:0 0 26px;max-width:44ch}.fx-af-der p b{color:#fff}' +
+    '.fx-af-logos{display:flex;align-items:center;gap:22px;margin-top:30px;padding-top:22px;border-top:1px solid #3a3a42}' +
+    '.fx-af-logos .fx-expo{height:54px}.fx-af-logos .fx-sello img{height:54px}' +
+    /* C. mínimo */
+    '.fx-minimo-sec{background:' + PERLA + ';padding:36px 20px 8px}' +
+    '.fx-minimo{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:26px;background:' + GRAF + ';border-radius:16px;padding:18px 24px;border-left:6px solid ' + R + ';box-shadow:0 10px 30px rgba(30,30,36,.18)}' +
+    '.fx-mi-logos{display:flex;align-items:center;gap:16px}.fx-mi-logos .fx-expo{height:46px}.fx-mi-logos .fx-sello{padding:4px;border-radius:8px}.fx-mi-logos .fx-sello img{height:46px}' +
+    '.fx-mi-txt{flex:1;color:#fff}.fx-mi-txt b{display:block;font:700 17px/1.3 "Plus Jakarta Sans",Inter,sans-serif}.fx-mi-txt span{display:block;color:#B9BCC4;font-size:14px;margin-top:4px}' +
+    '@media(max-width:900px){.fx-grid{grid-template-columns:1fr}.fx-txt{padding:30px 0 10px;text-align:center}.fx-txt p{margin-left:auto;margin-right:auto}.fx-btns{justify-content:center}.fx-esc{height:340px}' +
+      '.fx-afiche{grid-template-columns:1fr}.fx-af-izq{clip-path:none;margin:0;height:340px}.fx-af-der{padding:32px 24px;text-align:center;align-items:center}.fx-af-logos{justify-content:center}' +
+      '.fx-minimo{flex-direction:column;text-align:center}}' +
+    '@media(max-width:600px){.fx-top{flex-wrap:wrap;justify-content:center;text-align:center}.fx-top-txt{flex-basis:100%;order:3;border:0;padding:0;font-size:10.5px}.fx-top .fx-expo,.fx-top .fx-sello img{height:46px}.fx-btns a{flex:1 1 100%;text-align:center}.fx-esc{height:300px}.fx-af-izq{height:300px}}';
+
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   document.body.classList.add('fe-on');
 
@@ -167,8 +215,39 @@
       '<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 9.2-9.2M17 6l3 3M15 8l2 2"/></svg><p style="margin:0"><b>Asesoría en el stand</b><span>Te orientamos en el momento para tu carro, moto o casa.</span></p></div>' +
       '<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 20.5l1.6-5.3A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9 9.5c.5 2 2 3.6 4 4.3"/></svg><p style="margin:0"><b>Cotiza por WhatsApp</b><span>Pide tu cotización sin compromiso y te respondemos rápido.</span></p></div>' +
     '</div>';
-    var ref = document.getElementById('catalogo'); if (ref && ref.parentNode) ref.parentNode.insertBefore(sec, ref);
-    try{ if (typeof WHATSAPP_NUMBER !== 'undefined') document.getElementById('feWa').href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent('Hola Keys Cars, los vi en la Feria de San Sebastián y quiero información.'); }catch(e){}
+    var ref = document.getElementById('catalogo');
+    var EXPO = '<img class="fx-expo" src="/assets/feria-expo-tachira.webp" alt="Expo Feria Táchira 2027" width="720" height="248">';
+    var FISS = '<span class="fx-sello"><img src="/assets/feria-fiss-logo.webp" alt="FISS 2027" width="760" height="964"></span>';
+    var STANDIMG = '<img class="fx-stand" src="/assets/feria-stand-frente.webp" alt="Stand de Keys Cars Motos &amp; House en la feria" width="620" height="640">';
+    var BTNS = '<div class="fx-btns"><a class="fx-b1" href="#catalogo">Ver catálogo</a><a class="fx-b2 fe-wa" href="#contacto" rel="noopener">Escríbenos por WhatsApp</a></div>';
+    if (ESTILO === 'corporativo'){
+      if (ref && ref.parentNode) ref.parentNode.insertBefore(sec, ref);
+    } else if (ESTILO === 'portada'){
+      var hero = document.querySelector('.hero');
+      var po = document.createElement('section'); po.className = 'fx-portada'; po.setAttribute('aria-label', 'Keys Cars en la Feria Internacional de San Sebastián 2027');
+      po.innerHTML = '<div class="fx-in">' +
+        '<div class="fx-top">' + EXPO + '<span class="fx-top-txt">Feria Internacional de San Sebastián 2027</span>' + FISS + '</div>' +
+        '<div class="fx-grid"><div class="fx-txt"><span class="fx-kick">Expositor oficial</span><h1>¡Visítanos en<br>nuestro stand!</h1>' +
+        '<p>Todas las marcas del ramo de la cerrajería automotriz y residencial, en un solo lugar. Te asesoramos en el momento.</p>' + BTNS + '</div>' +
+        '<div class="fx-esc"><span class="fx-foco"></span><span class="fx-piso"></span>' + STANDIMG + '</div></div></div>';
+      if (hero && hero.parentNode){ hero.parentNode.insertBefore(po, hero); hero.style.display = 'none'; }
+    } else if (ESTILO === 'afiche'){
+      var af = document.createElement('section'); af.className = 'fx-afiche-sec'; af.setAttribute('aria-label', 'Keys Cars en la Feria Internacional de San Sebastián 2027');
+      af.innerHTML = '<div class="fx-afiche">' +
+        '<div class="fx-af-izq"><span class="fx-foco"></span><span class="fx-piso"></span>' + STANDIMG + '</div>' +
+        '<div class="fx-af-der"><span class="fx-kick">Feria Internacional de San Sebastián</span>' +
+        '<h2><span>KEYS CARS</span><br>EN LA <em>FISS 2027</em></h2>' +
+        '<p>Visítanos en el <b>Stand Keys Cars Motos &amp; House</b>. Todas las marcas del ramo, en un solo lugar.</p>' + BTNS +
+        '<div class="fx-af-logos">' + EXPO + FISS + '</div></div></div>';
+      if (ref && ref.parentNode) ref.parentNode.insertBefore(af, ref);
+    } else if (ESTILO === 'minimo'){
+      var mi = document.createElement('section'); mi.className = 'fx-minimo-sec'; mi.setAttribute('aria-label', 'Keys Cars en la Feria Internacional de San Sebastián 2027');
+      mi.innerHTML = '<div class="fx-minimo"><div class="fx-mi-logos">' + EXPO + FISS + '</div>' +
+        '<div class="fx-mi-txt"><b>Estamos en la Feria Internacional de San Sebastián 2027</b><span>Visítanos en el Stand Keys Cars Motos &amp; House · Todas las marcas del ramo</span></div>' +
+        '<a class="fx-b1" href="#catalogo">Ver catálogo →</a></div>';
+      if (ref && ref.parentNode) ref.parentNode.insertBefore(mi, ref);
+    }
+    try{ if (typeof WHATSAPP_NUMBER !== 'undefined') [].forEach.call(document.querySelectorAll('#feWa,.fe-wa'), function(a){ a.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent('Hola Keys Cars, los vi en la Feria de San Sebastián y quiero información.'); }); }catch(e){}
 
     var panel = document.querySelector('.game-panel');
     if (panel){
