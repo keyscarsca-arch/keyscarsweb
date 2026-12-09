@@ -97,6 +97,9 @@
   '.fe-banda{position:relative;background:linear-gradient(180deg,' + GRAF + ' 0%,#17171c 100%);color:#fff;overflow:hidden;border-top:5px solid ' + R + ';}' +
   '.fe-banda::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 45% 80% at 78% 55%,rgba(201,150,46,.20),transparent 70%),radial-gradient(ellipse 50% 90% at 10% 40%,rgba(215,25,32,.22),transparent 65%);pointer-events:none}' +
   '.fe-banda-in{position:relative;max-width:1180px;margin:0 auto;padding:84px 28px 76px;display:grid;grid-template-columns:1.618fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}' +
+  '.fe-expo{display:flex;align-items:center;gap:18px;margin:0 0 22px}' +
+  '.fe-expo img{display:block;height:clamp(58px,5.4vw,76px);width:auto}' +
+  '.fe-expo-txt{border-left:2px solid ' + ORO + ';padding-left:16px;font:800 11.5px/1.5 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:' + ORO + '}' +
   '.fe-kicker .c{display:none}' +
   '.fe-kicker{display:inline-block;background:' + OROMET + ';color:' + GRAF + ';font:800 11.5px/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:8px 12px;border-radius:6px;margin-bottom:16px}' +
   '.fe-texto h2{font-size:clamp(32px,3.9vw,48px);line-height:1.05;margin:0 0 10px;color:#fff;letter-spacing:-.01em;text-wrap:balance}' +
@@ -128,8 +131,8 @@
   '.fe-banderines{height:40px;background:' + GRAF + ' ' + BAND + ' repeat-x 0 0/280px 46px;position:relative;z-index:2;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}' +
   '.fe-grama{position:absolute;left:0;right:0;bottom:0;height:34px;background:' + GRAMA + ' repeat-x bottom left/120px 34px}' +
   '@media(prefers-reduced-motion:reduce){.fe-cred{transform:none}}' +
-  '@media(max-width:900px){.fe-banda-in{grid-template-columns:1fr;text-align:center;justify-items:center;gap:56px;padding:76px 18px 64px}.fe-texto p{margin:0 auto 18px}.fe-lista,.fe-btns{justify-content:center}}' +
-  '@media(max-width:600px){.fe-kicker .l{display:none}.fe-kicker .c{display:inline}.brand{gap:7px!important;min-width:0}.brand>div{min-width:0;white-space:nowrap}.brand-mark{height:30px!important}.brand-text{font-size:15px!important}.brand-sub{font-size:7.5px!important;letter-spacing:.1em!important}.brand-rif{font-size:7px!important}.fe-cinta{font-size:12px}.fe-cinta b{display:block;margin:0 0 2px}.fe-btns a{flex:1 1 100%;text-align:center}}';
+  '@media(max-width:900px){.fe-expo{justify-content:center}.fe-banda-in{grid-template-columns:1fr;text-align:center;justify-items:center;gap:56px;padding:76px 18px 64px}.fe-texto p{margin:0 auto 18px}.fe-lista,.fe-btns{justify-content:center}}' +
+  '@media(max-width:600px){.fe-expo{flex-direction:column;gap:12px}.fe-expo img{height:64px}.fe-expo-txt{border-left:0;border-top:2px solid ' + ORO + ';padding:10px 0 0;text-align:center}.fe-expo-txt br{display:none}.fe-kicker .l{display:none}.fe-kicker .c{display:inline}.brand{gap:7px!important;min-width:0}.brand>div{min-width:0;white-space:nowrap}.brand-mark{height:30px!important}.brand-text{font-size:15px!important}.brand-sub{font-size:7.5px!important;letter-spacing:.1em!important}.brand-rif{font-size:7px!important}.fe-cinta{font-size:12px}.fe-cinta b{display:block;margin:0 0 2px}.fe-btns a{flex:1 1 100%;text-align:center}}';
 
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   document.body.classList.add('fe-on');
@@ -145,7 +148,7 @@
 
     var sec = document.createElement('section'); sec.className = 'fe-banda'; sec.setAttribute('aria-label', 'Keys Cars en la Feria Internacional de San Sebastián');
     sec.innerHTML = '<div class="fe-banda-in">' +
-      '<div class="fe-texto"><span class="fe-kicker"><span class="l">Feria Internacional de San Sebastián 2027</span><span class="c">FISS 2027 · San Sebastián</span></span>' +
+      '<div class="fe-texto"><div class="fe-expo"><img src="/assets/feria-expo-tachira.webp" alt="Expo Feria Táchira 2027" width="720" height="248"><span class="fe-expo-txt">Feria Internacional <br>de San Sebastián 2027</span></div>' +
       '<h2>¡Te esperamos en <span>nuestro stand</span>!</h2>' +
       '<strong class="fe-sub">Todas las marcas del ramo, en un solo lugar.</strong>' +
       '<p>Llaves, controles, cerraduras, candados y equipos de programación para tu carro, tu moto y tu casa. Te asesoramos en el momento y cotizas por WhatsApp.</p>' +
