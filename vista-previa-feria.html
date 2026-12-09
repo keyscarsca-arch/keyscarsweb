@@ -506,7 +506,7 @@
   .bulb-row span{width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:0.35;box-shadow:0 0 4px var(--gold);animation:bulbBlink 1.6s ease-in-out infinite;}
   @keyframes bulbBlink{0%,100%{opacity:0.25;}50%{opacity:1;}}
   .game-panel h3{color:#fff;font-size:22px;display:flex;align-items:center;gap:9px;justify-content:center;}
-  .game-panel h3 img{height:28px;width:auto;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.4));}
+  .game-panel h3{flex-direction:column;gap:8px;}   .game-panel h3 img{height:58px;width:auto;filter:drop-shadow(0 3px 5px rgba(0,0,0,0.45));}
   .game-panel > p{color:#C9D8F2;font-size:13.5px;max-width:50ch;margin-top:0;}
   .reels{
     display:flex;gap:9px;margin:16px 0 14px;padding:14px;border-radius:14px;position:relative;
@@ -948,7 +948,7 @@
         <div class="game-panel">
           <div class="bulb-row" id="bulbRowTop"></div>
           <div class="confetti" id="confetti"></div>
-          <h3><img src="assets/ruleta-logo-66337d6a.webp" alt=""> La Ruleta de Keys Cars</h3>
+          <h3><img src="assets/logo-marca-2b694593.webp" alt="" width="900" height="382"> La Ruleta de Keys Cars</h3>
           <p>Gira los tres carretes entre llaves, candados, cerraduras, chips y controles. Si coinciden, te llevas un llavero de regalo en el local.</p>
           <div class="reels" id="reels">
             <div class="reel"><div class="reel-strip" id="reelStrip0"></div></div>
@@ -1653,7 +1653,8 @@ const ICON_HEAD_B64 = "iVBORw0KGgoAAAANSUhEUgAAAMgAAADCCAYAAAAMw434AABcuklEQVR42
 
 function symbolSvg(type){
   if(type === 'key'){
-    return `<svg viewBox="0 0 24 24" filter="url(#dShadow)"><g fill="url(#gKey)" stroke="#8A6318" stroke-width="0.5"><circle cx="8" cy="8" r="5.2"/><path d="M11.7 11.7L21 21" stroke="url(#gKey)" stroke-width="3" stroke-linecap="round"/><path d="M16.6 16.6l2.6-2.6M19 19l2-2" stroke="url(#gKey)" stroke-width="3" stroke-linecap="round"/></g><ellipse cx="6.4" cy="6.2" rx="1.6" ry="0.9" fill="#fff" opacity="0.55" transform="rotate(-30 6.4 6.2)"/></svg>`;
+    /* llave completa: cabeza con agujero, cuello, paleta con ranura y dientes (en diagonal) */
+    return `<svg viewBox="0 0 24 24" filter="url(#dShadow)"><g transform="rotate(-40 12 12)"><path fill="url(#gKey)" stroke="#8A6318" stroke-width="0.5" fill-rule="evenodd" d="M10 12a4.8 4.8 0 1 1-9.6 0a4.8 4.8 0 1 1 9.6 0ZM7 12a1.8 1.8 0 1 0-3.6 0a1.8 1.8 0 1 0 3.6 0Z"/><path fill="url(#gKey)" stroke="#8A6318" stroke-width="0.5" stroke-linejoin="round" d="M9.6 9.8h2v0.8h10.4q1.4 0 1.4 1.4t-1.4 1.4h-0.6l-0.6 1.8h-1l-0.6-1.8h-0.9l-0.6 1.5h-1l-0.6-1.5h-0.9l-0.6 1.9h-1l-0.6-1.9h-1.4v0.8h-2Z"/><path d="M12.8 12H21.8" stroke="#8A6318" stroke-width="0.5" opacity="0.7"/><rect x="12.6" y="10.95" width="9" height="0.55" rx="0.25" fill="#fff" opacity="0.45"/><ellipse cx="3.7" cy="9.6" rx="1.7" ry="0.85" fill="#fff" opacity="0.55" transform="rotate(-25 3.7 9.6)"/></g></svg>`;
   }
   if(type === 'padlock'){
     return `<svg viewBox="0 0 24 24" filter="url(#dShadow)"><path d="M7.5 10V7.2a4.5 4.5 0 0 1 9 0V10" fill="none" stroke="url(#gSteel)" stroke-width="2.2" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="10.5" rx="2.3" fill="url(#gBrass)" stroke="#6b4c10" stroke-width="0.5"/><circle cx="12" cy="14.6" r="1.5" fill="#3a2a06"/><rect x="11.3" y="15.4" width="1.4" height="2.6" rx="0.6" fill="#3a2a06"/><rect x="6" y="11" width="4" height="1.6" rx="0.8" fill="#fff" opacity="0.35"/></svg>`;
@@ -2462,6 +2463,6 @@ async function loadProducts(){
 }
 loadProducts();
 </script>
-<script src="feria.js?v=13" defer></script>
+<script src="feria.js?v=16" defer></script>
 </body>
 </html>

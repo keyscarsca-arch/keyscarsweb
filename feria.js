@@ -77,13 +77,14 @@
   '.search-box:focus-within{border-color:' + R + '!important;}' +
   /* RULETA: puesto de feria (tómbola) con toldo rayado rojo y blanco, luces y carretes en grafito */
   '.game-panel{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#E5322F 0%,' + R + ' 45%,' + VINO + ' 100%)!important;border-color:' + ORO + '!important;}' +
-  '.fe-toldo{position:absolute;left:0;right:0;top:0;height:60px;z-index:1;background:repeating-linear-gradient(90deg,' + R + ' 0 30px,#FFFFFF 30px 60px);' +
-    '-webkit-mask:linear-gradient(#000,#000) 0 0/100% calc(100% - 15px) no-repeat,radial-gradient(circle 15px at 15px calc(100% - 15px),#000 96%,transparent 100%) 0 0/30px 100% repeat-x;' +
-    'mask:linear-gradient(#000,#000) 0 0/100% calc(100% - 15px) no-repeat,radial-gradient(circle 15px at 15px calc(100% - 15px),#000 96%,transparent 100%) 0 0/30px 100% repeat-x;' +
-    'filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))}' +
-  '.game-panel .bulb-row:not(.bottom){top:66px;z-index:2}' +
+  '.fe-toldo{position:absolute;left:0;right:0;top:0;height:40px;z-index:1;background:repeating-linear-gradient(90deg,' + R + ' 0 22px,#FFFFFF 22px 44px);' +
+    '-webkit-mask:linear-gradient(#000,#000) 0 0/100% calc(100% - 9px) no-repeat,radial-gradient(circle 11px at 11px calc(100% - 11px),#000 96%,transparent 100%) 0 0/22px 100% repeat-x;' +
+    'mask:linear-gradient(#000,#000) 0 0/100% calc(100% - 9px) no-repeat,radial-gradient(circle 11px at 11px calc(100% - 11px),#000 96%,transparent 100%) 0 0/22px 100% repeat-x;' +
+    'filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}' +
+  '.fe-toldo::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:' + ORO + ';opacity:.9}' +
+  '.game-panel .bulb-row:not(.bottom){top:48px;z-index:2}' +
   '.game-panel .bulb-row span{background:#FFE7A8!important;box-shadow:0 0 6px #FFD36B,0 0 12px rgba(255,211,107,.6)!important}' +
-  '.game-panel{padding-top:88px!important}' +
+  '.game-panel{padding-top:66px!important}' +
   '.fe-toldo::after{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:' + OROMET + '}' +
   '.game-panel h3,.game-panel > p,.game-msg{color:#fff!important;}' +
   '.game-panel > p{color:#FDE3E3!important;}' +
@@ -124,8 +125,10 @@
   '.fe-cred-pie{flex:1;min-height:0;background:linear-gradient(180deg,' + R + ' 0%,' + VINO + ' 100%);color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 18px 16px;position:relative}' +
   '.fe-cred-pie::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:' + OROMET + '}' +
   '.fe-cred-tag{margin-top:16px;font:800 12px/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.32em;color:' + GRAF + ';background:' + OROMET + ';padding:7px 12px 7px 16px;border-radius:4px}' +
-  '.fe-cred-foto{margin:12px 0 10px;width:100%;aspect-ratio:1.618/1;border-radius:8px;overflow:hidden;border:2px solid rgba(255,255,255,.85)}' +
-  '.fe-cred-foto img{display:block;width:100%;height:100%;object-fit:cover}' +
+  '.fe-cred-foto{position:relative;margin:12px 0 10px;width:100%;aspect-ratio:1.618/1;border-radius:8px;overflow:hidden;border:2px solid rgba(201,150,46,.9);background:radial-gradient(ellipse 55% 75% at 50% 35%,#4a4a55 0%,#2a2a31 55%,' + GRAF + ' 100%);display:flex;align-items:flex-end;justify-content:center;padding-top:8px;box-sizing:border-box}' +
+  '.fe-cred-foto::before{content:"";position:absolute;left:12%;right:12%;bottom:4%;height:10%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}' +
+  '.fe-cred-foto::after{content:"";position:absolute;left:50%;top:-30%;width:70%;height:90%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,231,168,.16),transparent);pointer-events:none}' +
+  '.fe-cred-foto img{position:relative;z-index:1;display:block;height:92%;width:auto;max-width:94%;object-fit:contain;margin-bottom:4%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}' +
   '.fe-cred-pie b{font:800 19px/1.15 "Plus Jakarta Sans",Inter,sans-serif}' +
   '.fe-cred-pie small{display:block;margin-top:5px;font:600 11.5px/1.3 Inter,sans-serif;color:#FFE7A8;letter-spacing:.04em}' +
   '.fe-banderines{height:40px;background:' + GRAF + ' ' + BAND + ' repeat-x 0 0/280px 46px;position:relative;z-index:2;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}' +
@@ -157,7 +160,7 @@
       '<div class="fe-cred-wrap"><div class="fe-cred" role="img" aria-label="Credencial de expositor de Keys Cars Motos &amp; House en la FISS 2027">' +
         '<div class="fe-cred-logo"><img src="/assets/feria-fiss-logo.webp" alt="Logo de la LXII Feria Internacional de San Sebastián 2027" width="760" height="964"></div>' +
         '<div class="fe-cred-pie"><span class="fe-cred-tag">EXPOSITOR</span>' +
-        '<div class="fe-cred-foto"><img src="/assets/feria-stand.webp" alt="Stand de Keys Cars Motos &amp; House" width="1200" height="676" loading="lazy"></div>' +
+        '<div class="fe-cred-foto"><img src="/assets/feria-stand-frente.webp" alt="Stand de Keys Cars Motos &amp; House" width="618" height="640" loading="lazy"></div>' +
         '<b>Keys Cars<br>Motos &amp; House</b><small>Todas las marcas del ramo</small></div>' +
       '</div></div>' +
       '</div><div class="fe-grama" aria-hidden="true"></div>';
@@ -168,7 +171,7 @@
     if (panel){
       panel.insertAdjacentHTML('afterbegin', '<div class="fe-toldo" aria-hidden="true"></div>');
       var h3 = panel.querySelector('h3');
-      if (h3) h3.insertAdjacentHTML('beforebegin', '<div style="text-align:center"><span class="fe-badge"><img src="/assets/feria-fiss-logo.webp" alt="">Edición Feria · FISS 2027</span></div>');
+      if (h3) h3.insertAdjacentHTML('beforebegin', '<div style="text-align:center"><span class="fe-badge">★ Edición Feria · FISS 2027</span></div>');
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montar); else montar();
