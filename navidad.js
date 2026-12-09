@@ -1,5 +1,5 @@
 /* Tema de Navidad de Keys Cars.
-   ELEGIDO por la dueña (23/11/2026): estilo 1 (azul) en versión OSCURA. Activo del 28 de noviembre (al terminar Black Friday) al 6 de enero.
+   ELEGIDO por la dueña (23/11/2026): estilo 1 (azul) en versión OSCURA. Activo del 28 de noviembre (al terminar Black Friday) al 2 de enero; el 3 de enero empieza el tema de la Feria de San Sebastián (feria.js).
    Para probar: ?navidad=1 (forzar) o ?navidad=0 (apagar). Estilo: ?estilo=1 (noche navideña), 2 (rojo clásico), 3 (dorado y negro) o 4 (verde y rojo); tono: ?tono=claro u oscuro (por defecto oscuro).
    Es solo decoración: no toca el catálogo ni los datos. Para quitarlo del todo: borrar este archivo y su línea <script> en index.html. */
 (function(){
@@ -8,7 +8,7 @@
     var p = new URLSearchParams(location.search);
     q = p.get('navidad'); estilo = p.get('estilo'); tono = p.get('tono');
     var d = new Date(), m = d.getMonth(), day = d.getDate();
-    var enFecha = (m === 10 && day >= 28) || m === 11 || (m === 0 && day <= 6);
+    var enFecha = (m === 10 && day >= 28) || m === 11 || (m === 0 && day <= 2);
     if (q === '0' || (q !== '1' && !enFecha)) return;
   }catch(e){ return; }
   if (['2','3','4'].indexOf(estilo) < 0) estilo = '1';

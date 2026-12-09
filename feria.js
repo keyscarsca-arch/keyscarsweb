@@ -1,11 +1,11 @@
-/* Tema "Feria Internacional de San Sebastián" de Keys Cars (BORRADOR para aprobar).
+/* Tema "Feria Internacional de San Sebastián" de Keys Cars. APROBADO por el cliente el 9/12/2026 (diseño "referencia").
    Colores tomados de la paleta del stand de Keys Cars: rojo Visalock #D71920, rojo vino #9E1218,
    grafito #1E1E24, gris acero #8A9099, gris perla #F2F2F4, blanco y dorado #C9962E (más el verde de la grama).
    Para probar: ?feria=1 (forzar) o ?feria=0 (apagar). Mientras FECHAS esté vacío, solo se ve forzándolo.
    Es solo decoración: no toca el catálogo ni los datos. Para quitarlo: borrar este archivo y su línea <script>. */
 (function(){
   /* Fechas en que se muestra solo: [año, mes (1-12), día] de inicio y fin, ambos incluidos. Pendiente de confirmar. */
-  var FECHAS = null; /* ejemplo: {desde:[2027,1,10], hasta:[2027,1,24]} */
+  var FECHAS = {desde:[2027,1,3], hasta:[2027,1,31]}; /* inicio confirmado por el cliente (3/1/2027); fin provisional 31/1/2027, pendiente de confirmar */
   var STAND = 'Stand Keys Cars Motos & House';
 
   try{
